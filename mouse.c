@@ -1,6 +1,8 @@
 #include <stdbool.h>
+#include <windows.h>
 #include "mouse.h"
 #include "internal_mouse.h"
+#include "internal_display.h"
 
 static int mouseX;
 static int mouseY;
@@ -8,6 +10,8 @@ static int mouseDelta;
 static bool mouseLMB;
 static bool mouseRMB;
 static bool mouseMMB;
+static bool localGrab;
+static bool mouseVisible = true;
 
 int scgl_mouse_get_x(void)
 {
@@ -58,4 +62,35 @@ int scgl_mouse_get_dwheel(void){
 
 void scgl_mouse_set_dwheel(int delta){
     mouseDelta += delta;
+}
+
+void scgl_mouse_set_grabbed(bool grabbed){
+    if(grabbed)
+    {
+        HWND hwnd = scgl_display_get_hwnd();
+        RECT rect;
+        GetClientRect(hwnd, &rect);
+        MapWindowPoints(hwnd, HWND_DESKTOP, (LPPOINT)&rect, 2);
+        ClipCursor(&rect);
+        localGrab = true;
+    } else
+    {
+        ClipCursor(NULL);
+        localGrab = false;
+    }
+}
+bool scgl_mouse_is_grabbed(void){
+    return localGrab;
+}
+
+void scgl_mouse_toggle_visibility(void) {
+    scgl_mouse_set_visible(!mouseVisible);
+}
+
+void scgl_mouse_set_visible(bool visible) {
+    if(visible != mouseVisible) ShowCursor(visible);
+    mouseVisible = visible;
+}
+bool scgl_mouse_is_visible(void) {
+    return mouseVisible;
 }

@@ -75,6 +75,10 @@ static LRESULT CALLBACK WndProc(
 
 }
 
+HWND scgl_display_get_hwnd(void) {
+    return hwnd;
+}
+
 bool scgl_display_is_close_requested(void)
 {
     return close_requested;
