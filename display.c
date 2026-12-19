@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <stdbool.h>
 #include "display.h"
+#include "internal_keyboard.h"
 
 static HWND hwnd = NULL;
 static HINSTANCE instance = NULL;
@@ -22,6 +23,14 @@ static LRESULT CALLBACK WndProc(
     {
         case WM_CLOSE:
             close_requested = true;
+            return 0;
+
+        case WM_KEYDOWN:
+            scgl_keyboard_update_key((int)wParam, true);
+            return 0;
+
+        case WM_KEYUP:
+            scgl_keyboard_update_key((int)wParam, false);
             return 0;
 
         default:
