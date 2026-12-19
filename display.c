@@ -1,7 +1,9 @@
 #include <windows.h>
 #include <stdbool.h>
+#include <windowsx.h>
 #include "display.h"
 #include "internal_keyboard.h"
+#include "internal_mouse.h"
 
 static HWND hwnd = NULL;
 static HINSTANCE instance = NULL;
@@ -31,6 +33,38 @@ static LRESULT CALLBACK WndProc(
 
         case WM_KEYUP:
             scgl_keyboard_update_key((int)wParam, false);
+            return 0;
+
+        case WM_MOUSEMOVE:
+            scgl_mouse_update_position(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam));
+            return 0;
+
+        case WM_LBUTTONDOWN:
+            scgl_mouse_update_status(0, true);
+            return 0;
+
+        case WM_LBUTTONUP:
+            scgl_mouse_update_status(0, false);
+            return 0;
+
+        case WM_MBUTTONDOWN:
+            scgl_mouse_update_status(1, true);
+            return 0;
+
+        case WM_MBUTTONUP:
+            scgl_mouse_update_status(1, false);
+            return 0;
+
+        case WM_RBUTTONDOWN:
+            scgl_mouse_update_status(2, true);
+            return 0;
+
+        case WM_RBUTTONUP:
+            scgl_mouse_update_status(2, false);
+            return 0;
+
+        case WM_MOUSEWHEEL:
+            scgl_mouse_set_dwheel(GET_WHEEL_DELTA_WPARAM(wParam));
             return 0;
 
         default:
