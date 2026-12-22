@@ -28,7 +28,20 @@ bool scgl_keyboard_is_key_pressed(int key)
     return false;
 }
 
-bool scgl_keyboard_is_key_down(int key)
+void scgl_keyboard_update_key(int key, bool status)
 {
-    return key >= 0 && key < 256 && (keys[key] & KEY_DOWN);
+    if (key < 0 || key >= 256) return;
+
+    if (!status)
+    {
+        keys[key] &= ~KEY_DOWN;
+        return;
+    }
+
+    if (!(keys[key] & KEY_DOWN))
+    {
+        keys[key] |= KEY_PRESSED;
+    }
+
+    keys[key] |= KEY_DOWN;
 }

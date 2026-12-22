@@ -19,5 +19,5 @@ void scgl_timer_reset(void)
 
 void scgl_timer_sleep(unsigned int ms)
 {
-    Sleep(IntToDWord(ms));
+    Sleep(ms);
 }
