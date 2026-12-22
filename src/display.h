@@ -23,4 +23,9 @@ SCGL_API int scgl_display_get_width(void);
 SCGL_API int scgl_display_get_height(void);
 SCGL_API void scgl_display_swap_buffers(void);
 
+SCGL_API bool scgl_display_is_active(void);
+SCGL_API bool scgl_display_is_minimized(void);
+SCGL_API void scgl_display_set_visible(bool visible);
+SCGL_API void scgl_display_set_vsync(bool enabled);
+
 #endif

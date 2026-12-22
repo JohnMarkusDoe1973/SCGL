@@ -22,4 +22,9 @@ SCGL_API bool scgl_mouse_is_grabbed(void);
 SCGL_API void scgl_mouse_toggle_visibility(void);
 SCGL_API void scgl_mouse_set_visible(bool visible);
 SCGL_API bool scgl_mouse_is_visible(void);
+SCGL_API int scgl_mouse_get_dx(void);
+SCGL_API int scgl_mouse_get_dy(void);
+SCGL_API bool scgl_mouse_is_button_pressed(int buttonID);
+
+
 #endif

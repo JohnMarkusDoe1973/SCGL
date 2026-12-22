@@ -6,12 +6,15 @@
 
 static int mouseX;
 static int mouseY;
-static int mouseDelta;
+static int mouseDelta; // Scroll wheel delta.
+static int mouseDX;
+static int mouseDY;
 static bool mouseLMB;
 static bool mouseRMB;
 static bool mouseMMB;
 static bool localGrab;
 static bool mouseVisible = true;
+static bool held[3];
 
 int scgl_mouse_get_x(void)
 {
@@ -22,6 +25,9 @@ int scgl_mouse_get_y(void)
     return mouseY;
 }
 void scgl_mouse_update_position(int x, int y){
+    mouseDX += x - mouseX;
+    mouseDY += y - mouseY;
+
     mouseX = x;
     mouseY = y;
 }
@@ -91,6 +97,30 @@ void scgl_mouse_set_visible(bool visible) {
     if(visible != mouseVisible) ShowCursor(visible);
     mouseVisible = visible;
 }
+
 bool scgl_mouse_is_visible(void) {
     return mouseVisible;
+}
+
+int scgl_mouse_get_dx(void)
+{
+    int tempDX = mouseDX;
+    mouseDX = 0;
+    return tempDX;
+}
+int scgl_mouse_get_dy(void)
+{
+    int tempDY = mouseDY;
+    mouseDY = 0;
+    return tempDY;
+}
+
+bool scgl_mouse_is_button_pressed(int buttonID)
+{
+    if (buttonID >= 0 && buttonID <= 2)
+    {
+        bool edge = scgl_mouse_is_button_down(buttonID) && !held[buttonID];
+        held[buttonID] = scgl_mouse_is_button_down(buttonID);
+        return edge;
+    } else return 0;
 }

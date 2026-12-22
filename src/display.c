@@ -5,6 +5,8 @@
 #include "internal_keyboard.h"
 #include "internal_mouse.h"
 
+typedef BOOL (WINAPI *SwapIntervalProc)(int);
+
 static HWND hwnd = NULL;
 static HINSTANCE instance = NULL;
 static bool close_requested = false;
@@ -12,6 +14,7 @@ static HDC hdc = NULL;
 static HGLRC hglrc = NULL;
 static bool fullscreen;
 static WINDOWPLACEMENT saved;
+static SwapIntervalProc swap_interval = NULL;
 
 static const char class_name[] = "SCGLWindow";
 
@@ -103,7 +106,10 @@ void scgl_display_destroy(void)
     {
         hdc = NULL;
     }
-
+    if (swap_interval != NULL)
+    {
+        swap_interval = NULL;
+    }
     UnregisterClassA(class_name, instance);
 }
 
@@ -216,6 +222,8 @@ bool scgl_display_create(
         return 0;
     }
 
+    swap_interval = (SwapIntervalProc)wglGetProcAddress("wglSwapIntervalEXT");
+
     // Show the window here.
 
     ShowWindow(hwnd, SW_SHOW);
@@ -312,4 +320,26 @@ void scgl_display_set_fullscreen(bool status)
 void scgl_display_toggle_fullscreen(void)
 {
     scgl_display_set_fullscreen(!fullscreen);
+}
+bool scgl_display_is_active(void)
+{
+    return (GetForegroundWindow() == hwnd && hwnd != NULL);
+}
+
+bool scgl_display_is_minimized(void)
+{
+    return(hwnd != NULL && IsIconic(hwnd) != 0);
+}
+
+void scgl_display_set_visible(bool visible)
+{
+    ShowWindow(hwnd, SW_SHOW * visible); // Clever.
+}
+
+void scgl_display_set_vsync(bool enabled)
+{
+    if (swap_interval != NULL)
+    {
+        swap_interval(enabled);
+    }
 }

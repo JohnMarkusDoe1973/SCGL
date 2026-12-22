@@ -16,3 +16,8 @@ void scgl_timer_reset(void)
 {
     timeOffset += scgl_timer_get_time();
 }
+
+void scgl_timer_sleep(unsigned int ms)
+{
+    Sleep(IntToDWord(ms));
+}

@@ -11,5 +11,6 @@
 
 SCGL_API double scgl_timer_get_time(void);
 SCGL_API void scgl_timer_reset(void);
+SCGL_API void scgl_timer_sleep(unsigned int ms); // milliseconds
 
 #endif
