@@ -9,6 +9,10 @@
     #define SCGL_API __declspec(dllimport)
 #endif
 
+#define SCGL_MOUSE_LEFT   0
+#define SCGL_MOUSE_MIDDLE 1
+#define SCGL_MOUSE_RIGHT  2
+
 SCGL_API int scgl_mouse_get_x(void);
 SCGL_API int scgl_mouse_get_y(void);
 SCGL_API bool scgl_mouse_is_button_down(int buttonID);
