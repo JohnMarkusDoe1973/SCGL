@@ -10,6 +10,8 @@ static HINSTANCE instance = NULL;
 static bool close_requested = false;
 static HDC hdc = NULL;
 static HGLRC hglrc = NULL;
+static bool fullscreen;
+static WINDOWPLACEMENT saved;
 
 static const char class_name[] = "SCGLWindow";
 
@@ -274,4 +276,40 @@ int scgl_display_get_height(void) {
 
 void scgl_display_swap_buffers(void) {
     SwapBuffers(hdc);
+}
+
+bool scgl_display_is_fullscreen(void) {
+    return fullscreen;
+}
+
+void scgl_display_set_fullscreen(bool status)
+{
+    if (fullscreen != status)
+    {
+        if (!fullscreen)
+        {
+            HMONITOR display = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+            MONITORINFO info = {0};
+            info.cbSize = sizeof info;
+            saved.length = sizeof saved;
+            if (!GetMonitorInfoW(display, &info) || !GetWindowPlacement(hwnd, &saved)) return;
+            SetWindowLongPtrW(hwnd, GWL_STYLE, (WS_VISIBLE | WS_POPUP));
+            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, 0);
+            RECT r = info.rcMonitor;
+            SetWindowPos(hwnd, NULL, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+        }
+        else
+        {
+            SetWindowLongPtrW(hwnd, GWL_STYLE, WS_OVERLAPPEDWINDOW | WS_VISIBLE);
+            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, WS_EX_CLIENTEDGE);
+            SetWindowPlacement(hwnd, &saved);
+            SetWindowPos(hwnd, NULL, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+        }
+        fullscreen = status;
+    }
+}
+
+void scgl_display_toggle_fullscreen(void)
+{
+    scgl_display_set_fullscreen(!fullscreen);
 }
