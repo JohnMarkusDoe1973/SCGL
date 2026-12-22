@@ -1,8 +1,15 @@
 bin/
 obj/
+build/
 *.layout
 *.depend
+*.cbp
 *.o
+*.obj
 *.dll
 *.exe
 *.a
+*.lib
+*.pdb
+*.tmp
+*.bak
