@@ -2,6 +2,7 @@
 #define SCGL_KEYBOARD_H
 
 #include <stdbool.h>
+#include "keys.h"
 
 #ifdef SCGL_BUILD_DLL
     #define SCGL_API __declspec(dllexport)
